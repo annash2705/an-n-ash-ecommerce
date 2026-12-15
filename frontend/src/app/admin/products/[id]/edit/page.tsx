@@ -206,7 +206,7 @@ export default function ProductEditPage() {
                                 <div className="flex flex-wrap gap-3 mb-4">
                                     {images.map((img, idx) => (
                                         <div key={idx} className="relative group">
-                                            <img src={getOptimizedImageUrl(img.url)} alt={`Product ${idx + 1}`} className="w-24 h-24 object-cover rounded-md border border-beige" />
+                                            <img src={getOptimizedImageUrl(img.url, "thumb")} alt={`Product ${idx + 1}`} className="w-24 h-24 object-cover rounded-md border border-beige" />
                                             <button
                                                 type="button"
                                                 onClick={() => removeImage(idx)}

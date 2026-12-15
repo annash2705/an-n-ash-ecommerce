@@ -18,8 +18,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         <div className="group flex flex-col h-full card-premium card-shimmer overflow-hidden">
             <Link href={`/product/${product._id}`} className="relative aspect-[4/5] overflow-hidden block">
                 <img
-                    src={getOptimizedImageUrl(product.image)}
+                    src={getOptimizedImageUrl(product.image, "card")}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
                 {/* Hover overlay */}

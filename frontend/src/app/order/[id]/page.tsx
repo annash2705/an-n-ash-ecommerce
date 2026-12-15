@@ -260,7 +260,7 @@ export default function OrderDetailsPage() {
                                 {order.orderItems.map((item: any) => (
                                     <li key={item.product} className="py-4 flex">
                                         <div className="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 bg-white border border-beige rounded-md overflow-hidden">
-                                            <img src={getOptimizedImageUrl(item.image)} alt={item.name} className="w-full h-full object-cover" />
+                                            <img src={getOptimizedImageUrl(item.image, "thumb")} alt={item.name} className="w-full h-full object-cover" />
                                         </div>
                                         <div className="ml-4 flex-1 flex flex-col justify-center">
                                             <Link href={`/product/${item.product}`} className="font-serif text-lg hover:text-gold transition">

@@ -41,7 +41,7 @@ export default function CartPage() {
                                     return (
                                         <li key={item.product} className="py-8 flex">
                                             <div className="flex-shrink-0 w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-beige/60 bg-ivory">
-                                                <img src={getOptimizedImageUrl(item.image)} alt={item.name} className="w-full h-full object-cover" />
+                                                <img src={getOptimizedImageUrl(item.image, "thumb")} alt={item.name} className="w-full h-full object-cover" />
                                             </div>
                                             <div className="ml-5 flex-1 flex flex-col justify-between">
                                                 <div className="relative pr-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pr-0">

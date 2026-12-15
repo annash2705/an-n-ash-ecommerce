@@ -222,8 +222,10 @@ export default async function Home() {
                   <div className="card-premium card-shimmer overflow-hidden">
                     <div className="relative aspect-[3/4] overflow-hidden">
                       <img
-                        src={product.images && product.images.length > 0 ? getOptimizedImageUrl(product.images[0].url) : "https://via.placeholder.com/800x1200?text=No+Image"}
+                        src={product.images && product.images.length > 0 ? getOptimizedImageUrl(product.images[0].url, "card") : "https://via.placeholder.com/800x1200?text=No+Image"}
                         alt={product.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

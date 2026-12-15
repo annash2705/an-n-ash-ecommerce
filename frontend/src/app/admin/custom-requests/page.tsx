@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import api from "@/lib/axios";
+import { getOptimizedImageUrl } from "@/lib/cloudinary";
 
 export default function AdminCustomRequestsPage() {
     const [requests, setRequests] = useState([]);
@@ -48,7 +49,7 @@ export default function AdminCustomRequestsPage() {
                             {/* Optional Reference Image */}
                             {req.referenceImage && req.referenceImage.url ? (
                                 <div className="w-full md:w-64 h-48 md:h-auto bg-gray-100 flex-shrink-0">
-                                    <img src={req.referenceImage.url} alt="Reference" className="w-full h-full object-cover" />
+                                    <img src={getOptimizedImageUrl(req.referenceImage.url, "card")} alt="Reference" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                 </div>
                             ) : (
                                 <div className="w-full md:w-64 h-48 md:h-auto bg-beige flex items-center justify-center flex-shrink-0">

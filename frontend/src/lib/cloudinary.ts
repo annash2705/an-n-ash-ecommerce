@@ -1,30 +1,46 @@
 /**
- * Transforms a Cloudinary image URL to use automatic format conversion.
- * This is needed because images uploaded in HEIC format (from iPhones)
- * are not supported by most browsers. Adding f_auto,q_auto tells
- * Cloudinary to serve the image in the best format for the browser
- * (e.g. WebP for Chrome, JPEG for Safari fallback).
+ * Cloudinary image transformation presets matched to UI container sizes
+ * to minimize bandwidth usage while keeping automatic format/quality (f_auto,q_auto).
  */
-export function getOptimizedImageUrl(url: string): string {
+export type CloudinaryImagePreset = "thumb" | "card" | "detail";
+
+const PRESET_TRANSFORMS: Record<CloudinaryImagePreset, string> = {
+    thumb: "f_auto,q_auto,w_250,c_limit",
+    card: "f_auto,q_auto,h_450,c_limit",
+    detail: "f_auto,q_auto,w_900,c_limit",
+};
+
+/**
+ * Transforms a Cloudinary image URL to use automatic format/quality conversion
+ * (f_auto,q_auto) and container-appropriate resizing to save bandwidth.
+ */
+export function getOptimizedImageUrl(
+    url: string,
+    preset: CloudinaryImagePreset = "detail"
+): string {
     if (!url) return url;
 
-    // Match Cloudinary upload URLs and insert f_auto,q_auto transformation
-    // Pattern: .../image/upload/v1234.../path.heic
-    // Result:  .../image/upload/f_auto,q_auto/v1234.../path.heic
-    const cloudinaryUploadRegex = /^(https?:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(v\d+\/.+)$/;
-    const match = url.match(cloudinaryUploadRegex);
+    const transform = PRESET_TRANSFORMS[preset];
+    const uploadMarker = "/image/upload/";
+    const markerIndex = url.indexOf(uploadMarker);
 
-    if (match) {
-        return `${match[1]}f_auto,q_auto/${match[2]}`;
+    if (markerIndex === -1 || !url.includes("res.cloudinary.com")) {
+        return url;
     }
 
-    // If it already has transformations, try to insert f_auto,q_auto
-    const cloudinaryWithTransformRegex = /^(https?:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.+)$/;
-    const matchWithTransform = url.match(cloudinaryWithTransformRegex);
+    const prefix = url.slice(0, markerIndex + uploadMarker.length);
+    const rest = url.slice(markerIndex + uploadMarker.length);
 
-    if (matchWithTransform && !matchWithTransform[2].includes('f_auto')) {
-        return `${matchWithTransform[1]}f_auto,q_auto/${matchWithTransform[2]}`;
+    if (!rest) return url;
+
+    const firstSlash = rest.indexOf("/");
+    const firstSegment = firstSlash === -1 ? rest : rest.slice(0, firstSlash);
+    const remainingPath = firstSlash === -1 ? "" : rest.slice(firstSlash + 1);
+
+    // Replace an existing f_auto transformation segment cleanly (e.g., from cart/DB)
+    if (firstSegment.includes("f_auto") && remainingPath) {
+        return `${prefix}${transform}/${remainingPath}`;
     }
 
-    return url;
+    return `${prefix}${transform}/${rest}`;
 }
